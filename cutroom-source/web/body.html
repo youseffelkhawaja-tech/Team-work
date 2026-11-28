@@ -1,0 +1,175 @@
+<main>
+  <div class="card">
+    <div class="stage" id="stage"><canvas id="cv" width="720" height="1280"></canvas><div class="empty" id="empty">ضيف فيديو من زر "إضافة فيديو" تحت</div></div>
+    <div class="ctrl">
+      <button id="play" class="pri" style="min-width:56px">▶</button>
+      <input id="seek" type="range" min="0" max="1000" value="0">
+      <div class="time" id="time">0:00 / 0:00</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>التايم لاين <span class="hdr2"><button class="sm" id="undo">↶</button><button class="sm" id="redo">↷</button><button class="sm" id="zo">−</button><button class="sm" id="zi">+</button></span></h2>
+    <div class="tlw" id="tlw"><div id="tl"></div></div>
+    <div class="note">أزرق فيديو 1، تركواز فيديو 2، بنفسجي نصوص، أخضر ترجمة، برتقالي صور، وردي صوت. اسحب على الشريط الرقمي فوق عشان تتنقل، واسحب أي عنصر (غير الفيديو 1) أو أطرافه عشان تحركه أو تقصه.</div>
+  </div>
+
+  <div class="card" id="aicard">
+    <h2>✨ مونتاج ذكي (AI) <span class="note" style="margin:0">مجاني، على الموبايل</span></h2>
+    <div class="note" style="margin-top:0">اختار فيديو مرجع بالستايل اللي عايزه، ولقطاتك الخام، والتطبيق يحلل إيقاع القطع واللون ويركب المونتاج لوحده على التايم لاين.</div>
+    <div class="row" style="margin-top:8px"><button id="airef" class="sm">🎞 فيديو المرجع</button><span class="note" id="airefn" style="margin:0">لسه</span></div>
+    <div class="row" style="margin-top:8px"><button id="airaw" class="sm">📁 اللقطات الخام</button><span class="note" id="airawn" style="margin:0">لسه</span></div>
+    <label class="chk"><input type="checkbox" id="aisil" checked> شيل الصمت والفراغات</label>
+    <label class="chk"><input type="checkbox" id="aigrade" checked> انسخ ألوان المرجع تقريباً</label>
+    <label class="chk"><input type="checkbox" id="aitr" checked> انتقالات زي المرجع</label>
+    <label class="chk"><input type="checkbox" id="aispd" checked> تسارع في المراجع السريعة</label>
+    <label class="chk"><input type="checkbox" id="ailen"> خلي الطول قريب من طول المرجع</label>
+    <label class="chk"><input type="checkbox" id="aistyle" checked> انسخ الستايل (فلاش، اهتزاز، زوم، صوت عند القطع، لون وحركة الكابشن)</label>
+    <label class="chk"><input type="checkbox" id="aisub"> ترجمة تلقائية بعد المونتاج</label>
+    <div class="row" style="margin-top:8px"><select id="aitpl"><option value="">أو طبّق ستايل جاهز على الفيديو الحالي...</option><option value="neon">نيون يوتيوبر</option><option value="hype">حماس وسرعة</option><option value="lofi">لوفاي هادي</option><option value="edu">تعليمي نضيف</option><option value="cine">سينمائي</option></select></div>
+    <div class="row" style="margin-top:8px"><button id="aigo" class="pri">✨ ابدأ المونتاج التلقائي</button></div>
+    <div class="bar hide" id="aibar"><i></i></div>
+    <div class="note" id="aistat">كل ده بيحصل على موبايلك من غير نت ولا مفتاح.</div>
+    <div class="note" id="aireport" style="white-space:pre-line"></div>
+  </div>
+
+  <div class="card">
+    <h2>الفيديو 1 (الأساسي) <button class="sm" id="add2">+ إضافة</button></h2>
+    <div id="clips"></div>
+    <div class="note" id="clipsNote">اضغط على أي مقطع عشان تفتح أدواته: قص، سرعة وتسارع، ألوان، كي فريم، كروما، انتقالات، صوت.</div>
+  </div>
+
+  <div class="card">
+    <h2>الفيديو 2 (فوق الأساسي، PiP وكروما) <button class="sm" id="addv2">+ إضافة</button></h2>
+    <div id="v2list"></div>
+    <div class="note">حط فيديو فوق الأساسي بحجم وموضع تحدده، أو شغل الكروما كي عشان تشيل الخلفية الخضراء.</div>
+  </div>
+
+  <div class="card">
+    <div class="tabs" id="tabs">
+      <button data-t="sub" class="on">الترجمة</button>
+      <button data-t="txt">نصوص</button>
+      <button data-t="lay">صور</button>
+      <button data-t="aud">صوت</button>
+      <button data-t="look">الشكل</button>
+      <button data-t="fx">إفكتات</button>
+      <button data-t="lib">المكتبة</button>
+      <button data-t="qt">أدوات سريعة</button>
+    </div>
+    
+    <div id="p-fx" class="hide">
+      <div class="note">اضغط إفكت وهيتحط عند المؤشر. عدل التوقيت والشدة تحت أو اسحبه على التايم لاين.</div>
+      <div class="row" id="fxbtns"></div>
+      <div id="fxlist" style="margin-top:10px"></div>
+    </div>
+    <div id="p-lib" class="hide">
+      <div class="row" id="libtabs"><button class="sm on" data-l="sfx">🔊 مؤثرات</button><button class="sm" data-l="music">🎵 موسيقى</button><button class="sm" data-l="vid">🎨 خلفيات وأوفرلاي</button><button class="sm" data-l="shape">➡️ أشكال وإيموجي</button><button class="sm" data-l="font">🔤 خطوط</button><button class="sm" data-l="stock">🎬 ستوك</button><button class="sm" data-l="lic">📜 التراخيص</button></div>
+      <div id="libbody" style="margin-top:10px"></div>
+    </div>
+    <div id="p-qt" class="hide">
+      <div class="lbl"><span>اكتب طلبك</span></div>
+      <textarea id="cmdtxt" rows="2" placeholder="مثال: شيل السكتات وضيف زوم على الكلام وستايل سينمائي"></textarea>
+      <label class="chk"><input type="checkbox" id="smart"> الوضع الذكي (Gemini بمفتاحك المجاني)</label>
+      <div class="row" style="margin-top:6px"><button class="pri" id="cmdgo">نفّذ</button></div>
+      <div class="note" id="cmdout" style="white-space:pre-wrap"></div>
+      <details><summary>الوضع الذكي (اختياري)</summary>
+        <div class="note">اكتب مفتاح Google Gemini المجاني (من aistudio.google.com). بيتخزن على موبايلك بس. من غيره التطبيق بيشتغل عادي بالأوامر المحلية. على الخطة المجانية جوجل ممكن تستخدم اللي بتبعته لتحسين منتجاتها: متستخدمهاش مع فيديو خاص.</div>
+        <input type="password" id="gkey" dir="ltr" placeholder="Gemini API key" autocomplete="off">
+        <div class="row" style="margin-top:8px"><button class="sm" id="shook">✍️ اكتب هوك</button><button class="sm" id="sfix">🔧 صحح الكابشن</button><button class="sm" id="sund">👁 افهم اللقطة</button></div>
+      </details>
+      <div class="lbl" style="margin-top:10px"><span>أدوات بضغطة</span></div>
+      <div id="qt">
+        <div class="row"><button class="sm" data-q="autosubs">📝 ترجمة تلقائية</button><button class="sm" data-q="sil">🤫 شيل السكتات</button><button class="sm" data-q="rep">🔁 شيل التكرار</button><button class="sm" data-q="wcap">🔤 كابشن كلمة بكلمة</button></div>
+        <div class="row" style="margin-top:6px"><button class="sm" data-q="punch">🔍 زوم على الكلام</button><button class="sm" data-q="flash">⚡ فلاش عند القطع</button><button class="sm" data-q="whoosh">💨 ووش عند القطع</button><button class="sm" data-q="hit">💥 ضربة عند القطع</button></div>
+        <div class="row" style="margin-top:6px"><button class="sm" data-q="hero">🎬 هيرو سبيد</button><button class="sm" data-q="fast">⏩ تسريع</button><button class="sm" data-q="slow">🐢 بطيء</button><button class="sm" data-q="bullet">🎯 بوليت تايم</button></div>
+        <div class="row" style="margin-top:6px"><input type="text" id="hooktxt" placeholder="جملة الهوك (اختياري)"><button class="sm" data-q="hook" style="flex:none">🪝 هوك</button></div>
+        <div class="row" style="margin-top:6px"><input type="number" id="reelsec" value="30" style="flex:none;width:70px"><button class="sm" data-q="reel">📱 ريلز من فيديو طويل</button></div>
+        <div class="row" style="margin-top:6px"><input type="number" id="fitsec" value="30" style="flex:none;width:70px"><button class="sm" data-q="fit">⏱ ظبط الطول</button><button class="sm" data-q="split">◫ تقسيم شاشة</button><button class="sm" data-q="studio">🎙 صوت استوديو</button></div>
+        <div class="row" style="margin-top:6px"><select id="gradesel"><option value="">فلتر سريع...</option><option value="cine">سينمائي</option><option value="warm">دافئ</option><option value="cool">بارد</option><option value="bw">أبيض وأسود</option><option value="vivid">حيوي</option><option value="vintage">قديم</option><option value="teal">تيل وبرتقالي</option><option value="noir">نوار</option><option value="pastel">باستيل</option></select></div>
+      </div>
+      <div class="note" id="qstat" style="margin-top:8px"></div>
+    </div>
+    <div id="p-sub">
+      <div class="lbl"><span>طريقة الترجمة التلقائية</span></div>
+      <select id="eng"><option value="local">على الموبايل (مجاني، بيحتاج نت أول مرة)</option><option value="openai">OpenAI Whisper (بمفتاحك)</option></select>
+      <div id="keyrow" class="hide"><div class="lbl"><span>مفتاح OpenAI</span></div><input type="password" id="akey" placeholder="sk-..." dir="ltr" autocomplete="off"></div>
+      <div class="row" style="margin-top:8px"><select id="lang"><option value="ar">عربي</option><option value="en">English</option><option value="">اكتشاف تلقائي</option></select><select id="model"><option value="Xenova/whisper-tiny">سريع</option><option value="Xenova/whisper-base" selected>متوازن</option><option value="Xenova/whisper-small">دقيق (أبطأ)</option></select></div>
+      <div class="row" style="margin-top:8px"><button id="auto" class="pri">✨ ترجمة تلقائية بالذكاء الاصطناعي</button></div>
+      <div class="bar hide" id="abar"><i></i></div>
+      <div class="note" id="astat">النسخة المجانية بتشتغل على موبايلك وبتنزل موديل الصوت أول مرة (40 إلى 250 ميجا) وبتتخزن. النسخة التانية بتبعت الصوت بس لـ OpenAI على حساب مفتاحك.</div>
+      <div class="row" style="margin-top:10px"><button id="addsub" class="sm">+ سطر عند الوقت الحالي</button><button id="clrsub" class="sm">مسح الكل</button><button id="srtb" class="sm">SRT</button></div>
+      <textarea id="srtbox" class="hide" rows="6" dir="ltr" readonly style="margin-top:8px"></textarea>
+      <div class="lbl"><span>حركة الترجمة</span></div>
+      <select id="sanim"><option value="pop">ظهور بنبضة</option><option value="fade">تلاشي</option><option value="type">كتابة حرف حرف</option><option value="slideup">طلوع من تحت</option><option value="bounce">ارتداد</option><option value="blurin">بلور وظهور</option><option value="zoomin">زوم للداخل</option><option value="kashida">مط الحروف (كشيدة)</option><option value="wordup">كلمة كلمة</option><option value="swipe">مسح</option><option value="glitch">جليتش</option><option value="shake">اهتزاز</option><option value="none">بدون</option></select>
+      <div id="subs" style="margin-top:10px"></div>
+    </div>
+    <div id="p-txt" class="hide">
+      <select id="tpreset" style="margin-bottom:8px"><option value="">ستايل: عادي</option><option value="kin">كاينتك: أبيض + أحمر مع بلور وخط تحت</option><option value="neon">نيون أصفر متوهج وجليتش</option><option value="lines">سطور كلمة كلمة</option><option value="count">عدّاد أرقام كبير</option><option value="stretch">مط حروف (كشيدة) عربي</option></select>
+      <div class="row"><input type="text" id="ttxt" placeholder="اكتب النص"><button id="addtxt" class="sm" style="flex:none">+ أضف</button></div>
+      <div class="note">النص بيظهر من الوقت الحالي لمدة 3 ثواني. عدل التوقيت والشكل والحركة من القائمة أو اسحبه على التايم لاين.</div>
+      <div id="txts" style="margin-top:10px"></div>
+    </div>
+    <div id="p-lay" class="hide">
+      <button id="addov" class="pri" style="width:100%">+ إضافة لوجو أو صورة فوق الفيديو</button>
+      <div class="lbl" style="margin-top:10px"><span>ستيكرز (تظهر بنبضة)</span></div><div class="row" id="stk"></div>
+      <div id="ovs" style="margin-top:10px"></div>
+    </div>
+    <div id="p-aud" class="hide">
+      <button id="addmus" class="pri" style="width:100%">+ إضافة موسيقى أو مقطع صوت</button>
+      <div class="lbl" style="margin-top:10px"><span>مؤثرات صوتية (متولدة جوه التطبيق، مجانية)</span></div><div class="row" id="sfxrow"><button class="sm" data-s="whoosh">🌬 ووش</button><button class="sm" data-s="pop">💬 بوب</button><button class="sm" data-s="click">🖱 كليك</button><button class="sm" data-s="ding">🔔 دينج</button><button class="sm" data-s="riser">📈 رايزر</button><button class="sm" data-s="impact">💢 ضربة</button></div>
+      <div class="note">بتتحط عند المؤشر على التايم لاين.</div>
+      <div id="auds" style="margin-top:10px"></div>
+      <div class="card" style="margin-top:10px;background:var(--card2)">
+        <h2>أدوات الصوت الرئيسي</h2>
+        <label class="chk"><input type="checkbox" id="voice"> تحسين الصوت البشري (فلتر ضوضاء منخفضة + ضغط)</label>
+        <label class="chk"><input type="checkbox" id="duck" checked> خفض الموسيقى تلقائياً لما حد يتكلم</label>
+        <div class="lbl"><span>الباص</span><span id="bsv">0</span></div><input type="range" id="bass" min="-12" max="12" value="0">
+        <div class="lbl"><span>الطبقة العالية</span><span id="trv">0</span></div><input type="range" id="treb" min="-12" max="12" value="0">
+        <div class="lbl"><span>مستوى عام</span><span id="mvv">100%</span></div><input type="range" id="mvol" min="0" max="2" step="0.05" value="1">
+      </div>
+    </div>
+    <div id="p-look" class="hide">
+      <div class="lbl"><span>مقاس الفيديو</span></div>
+      <select id="ratio"><option value="9:16">طولي 9:16 (ريلز / شورتس / تيك توك)</option><option value="16:9">عرضي 16:9 (يوتيوب)</option><option value="1:1">مربع 1:1</option><option value="4:5">4:5 (انستجرام)</option></select>
+      <div class="lbl"><span>الجودة</span></div>
+      <select id="qual"><option value="720">720p</option><option value="1080">1080p (أتقل)</option><option value="480">480p (أخف)</option></select>
+      <div class="lbl"><span>تعبئة الشاشة</span></div>
+      <select id="fit"><option value="cover">ملء الشاشة (قص الأطراف)</option><option value="contain">الفيديو كامل (حواف سودا)</option></select>
+      <div class="lbl"><span>حجم الترجمة</span><span id="ssv">100%</span></div>
+      <input type="range" id="ssz" min="60" max="180" value="100">
+      <div class="lbl"><span>مكان الترجمة</span><span id="spv">85%</span></div>
+      <input type="range" id="spos" min="10" max="95" value="85">
+      <div class="lbl"><span>لون الترجمة / الخلفية</span></div>
+      <div class="row"><input type="color" id="scol" value="#ffffff" style="height:44px;padding:2px"><input type="color" id="sbg" value="#000000" style="height:44px;padding:2px"></div>
+      <label class="chk"><input type="checkbox" id="sbgon" checked> خلفية للترجمة</label>
+      <label class="chk"><input type="checkbox" id="sstroke"> حدود حوالين الحروف</label>
+      <label class="chk"><input type="checkbox" id="sglow"> توهج نيون للترجمة</label>
+      <label class="chk"><input type="checkbox" id="shl"> تلوين كلمة مهمة في كل سطر (ترجمة تلقائية)</label>
+      <div class="lbl"><span>لون التمييز / التوهج</span></div><input type="color" id="sacc" value="#ffe600" style="height:44px;padding:2px;width:100%">
+      <div class="lbl"><span>خط الترجمة والنصوص</span></div>
+      <select id="sfont"><option value="system-ui,Tahoma,sans-serif">عادي</option><option value="Georgia,'Times New Roman',serif">سيريف</option><option value="'Courier New',monospace">مونو</option><option value="'Comic Sans MS',cursive">كتابة يد</option></select>
+    </div>
+  </div>
+
+  <div class="card out hide" id="outCard">
+    <h2>الفيديو الجاهز</h2>
+    <video id="outv" controls playsinline></video>
+    <a class="btn dl pri" id="dl" download="video.webm">⬇ تحميل الفيديو</a>
+  </div>
+  <div class="card hide" id="expCard">
+    <h2>جاري التصدير... <span id="expPct">0%</span></h2>
+    <div class="bar"><i id="expBar"></i></div>
+    <div class="note">سيب الشاشة شغالة ومتخرجش من الصفحة لحد ما يخلص. التصدير بيمشي بنفس سرعة الفيديو.</div>
+    <button id="cancelExp" class="sm" style="margin-top:8px">إلغاء</button>
+  </div>
+</main>
+<div class="dock">
+  <button id="add" class="">+ فيديو</button>
+  <button id="exp" class="pri">تصدير الفيديو</button>
+</div>
+<input type="file" id="aireff" accept="video/*" class="hide">
+<input type="file" id="airawf" accept="video/*" multiple class="hide">
+<input type="file" id="file" accept="video/*" multiple class="hide">
+<input type="file" id="v2file" accept="video/*" class="hide">
+<input type="file" id="imgfile" accept="image/*" class="hide">
+<input type="file" id="musfile" accept="audio/*,video/*" class="hide">
