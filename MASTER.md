@@ -4,13 +4,14 @@ Single source of truth for the current state of work. Keep this short. If it is 
 
 ## Current focus
 
-_Not set yet._
+CutRoom - Source Code Audit & Android Device Validation
 
 ## Current state
 
 | Item | State | Owner | Updated |
 | --- | --- | --- | --- |
 | Repository setup | Starter files created | Instinct | 2026-11-28 |
+| CutRoom source export | Committed under `cutroom-source/` | Instinct | 2026-11-28 |
 
 ## Next step
 
