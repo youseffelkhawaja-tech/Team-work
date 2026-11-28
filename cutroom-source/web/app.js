@@ -1214,4 +1214,4 @@ async function smartUnderstand(){if(!S.clips.length)throw new Error('ضيف في
 initLib();
 window.__cr={S,seekTo,draw,play,pause,addFiles,snap,hist};
 readLook();renderAll();syncMasterUi();commit(true);updTime();
-            }
+}
