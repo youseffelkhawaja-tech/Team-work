@@ -1,3 +1,4 @@
+
 :root{--bg:#0f1115;--card:#1a1d24;--card2:#232731;--line:#2d3240;--tx:#f2f4f8;--mut:#9aa3b5;--ac:#ff6a3d;--ac2:#ffb347;--ok:#38d39f}
 .cr *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 .cr{margin:0;direction:rtl;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding-bottom:20px}
